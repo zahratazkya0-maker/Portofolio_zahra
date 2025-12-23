@@ -1,0 +1,191 @@
+body {
+  font-family: "Inter", sans-serif;
+  background: #0f0f14;
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+/* GRADIENT BACKGROUND */
+.gradient-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top left, #2b2e4a, #0f0f14 60%);
+  z-index: -3;
+}
+
+/* FLOATING LIGHTS */
+.floating-lights {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.floating-lights span {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: float 18s ease-in-out infinite alternate;
+}
+
+.floating-lights span:nth-child(1) {
+  top: 10%;
+  left: 15%;
+}
+.floating-lights span:nth-child(2) {
+  bottom: 15%;
+  right: 10%;
+  animation-delay: 5s;
+}
+.floating-lights span:nth-child(3) {
+  top: 50%;
+  left: 60%;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+/* HERO */
+.hero-modern h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3.4rem;
+  line-height: 1.1;
+}
+
+.tagline {
+  color: #b8b8c5;
+  margin-top: 12px;
+}
+
+.hero-photo {
+  width: 260px;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+/* CONTENT BOX */
+.content-box {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 40px;
+}
+
+.content-box h2 {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 20px;
+}
+
+/* EXPERIENCE */
+.exp-item {
+  margin-bottom: 18px;
+}
+
+.exp-item span {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* SKILLS */
+.skill-badges span {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  padding: 8px 16px;
+  border-radius: 30px;
+  margin: 6px;
+  font-size: 0.85rem;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-modern h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-photo {
+    margin-top: 30px;
+  }
+
+  .content-box {
+    padding: 28px;
+  }
+}
+/* ========================== */
+/* ✨ SCROLL FADE ANIMATION */
+/* ========================== */
+.animate {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================== */
+/* 🌌 BACKGROUND MORE LIFE */
+/* ========================== */
+.floating-lights span {
+  animation: float 22s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-80px) scale(1.05);
+  }
+}
+
+/* ========================== */
+/* 🖼 IMAGE SOFT HOVER */
+/* ========================== */
+img {
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 35px 70px rgba(0,0,0,0.45);
+}
+
+/* ========================== */
+/* ✍️ TEXT MICRO MOTION */
+/* ========================== */
+h1, h2 {
+  animation: textFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes textFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* ========================== */
+/* 📱 MOBILE SAFE */
+/* ========================== */
+@media (max-width: 768px) {
+  h1, h2 {
+    animation: none;
+  }
+
+  img:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
